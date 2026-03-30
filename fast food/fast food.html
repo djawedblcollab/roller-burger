@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ROLLER BURGER repense le fast-food avec une identité visuelle radicale, un menu signature et une ambiance immersive à Paris.">
+    <title>ROLLER BURGER | Fast Food Réinventé</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0706;
+            --text: #fff6ef;
+            --muted: #dbc6bb;
+            --line: rgba(255, 255, 255, 0.12);
+            --accent: #ff6b1a;
+            --accent-soft: #ffb88b;
+            --accent-pop: #ffd166;
+            --shadow: 0 35px 90px rgba(0, 0, 0, 0.35);
+            --radius-lg: 32px;
+            --radius-sm: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Space Grotesk", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 15% 15%, rgba(255, 107, 26, 0.28), transparent 28%),
+                radial-gradient(circle at 85% 10%, rgba(255, 209, 102, 0.14), transparent 24%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 26, 0.18), transparent 32%),
+                linear-gradient(180deg, #130d0a 0%, #080606 100%);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 82px 82px;
+            mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 36rem;
+            height: 36rem;
+            right: -12rem;
+            top: 8rem;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 26, 0.22), transparent 65%);
+            filter: blur(30px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .shell {
+            width: min(1180px, calc(100% - 2rem));
+            margin: 0 auto;
+        }
+
+        #progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            transform: scaleX(0);
+            transform-origin: left center;
+            background: linear-gradient(90deg, var(--accent), var(--accent-pop));
+            z-index: 999;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding-top: 1rem;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .site-header.is-scrolled .nav {
+            background: rgba(10, 7, 7, 0.84);
+            border-color: var(--line);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.14em;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            width: 2.7rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.2), transparent 30%),
+                conic-gradient(from 220deg, var(--accent), var(--accent-pop), var(--accent));
+            box-shadow: 0 0 24px rgba(255, 107, 26, 0.35);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.35rem;
+            color: var(--muted);
+        }
+
+        .nav-links a {
+            padding: 0.55rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+        }
+
+        .nav-cta,
+        .btn-primary,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            border-radius: 999px;
+            padding: 0.95rem 1.3rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .nav-cta,
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-pop), #ff9654);
+            color: #1a0f0b;
+            font-weight: 700;
+            box-shadow: 0 18px 36px rgba(255, 107, 26, 0.28);
+        }
+
+        .nav-cta:hover,
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 24px 44px rgba(255, 107, 26, 0.35);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 209, 102, 0.45);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.02fr 0.98fr;
+            gap: 2rem;
+            align-items: center;
+            padding: 4.5rem 0 3rem;
+            position: relative;
+        }
+
+        .kicker,
+        .section-tag,
+        .panel-tag,
+        .stage-label,
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.55rem 0.9rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--accent-pop);
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .kicker::before,
+        .section-tag::before,
+        .panel-tag::before,
+        .stage-label::before,
+        .eyebrow::before {
+            content: "";
+            width: 0.55rem;
+            height: 0.55rem;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 18px rgba(255, 107, 26, 0.45);
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            margin-top: 1.2rem;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(4.8rem, 13vw, 9rem);
+            line-height: 0.9;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-title span {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--accent-soft);
+            text-shadow: 0 0 28px rgba(255, 107, 26, 0.14);
+        }
+
+        .hero-lead {
+            max-width: 38rem;
+            margin-top: 1rem;
+            font-size: 1.08rem;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1.75rem;
+        }
+
+        .metric-card {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        }
+
+        .metric-value {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2.6rem;
+            letter-spacing: 0.06em;
+            color: var(--accent-pop);
+        }
+
+        .metric-label {
+            font-size: 0.76rem;
+            line-height: 1.45;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .hero-stage {
+            position: relative;
+            min-height: 640px;
+        }
+
+        .stage-main {
+            position: absolute;
+            inset: 78px 36px 72px 74px;
+            border-radius: 38px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: var(--shadow);
+        }
+
+        .stage-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .stage-main::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(7, 5, 5, 0.05), rgba(7, 5, 5, 0.6)),
+                linear-gradient(120deg, rgba(255, 209, 102, 0.18), transparent 36%);
+        }
+
+        .stage-ribbon {
+            position: absolute;
+            left: 1.25rem;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            z-index: 2;
+        }
+
+        .stage-ribbon span {
+            padding: 0.45rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(10, 7, 7, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .stage-card {
+            position: absolute;
+            border-radius: 26px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(17, 12, 11, 0.82);
+            backdrop-filter: blur(16px);
+            box-shadow: var(--shadow);
+        }
+
+        .stage-card strong {
+            display: block;
+            margin-top: 0.65rem;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.08em;
+        }
+
+        .stage-card p {
+            margin-top: 0.55rem;
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .ticket-card {
+            top: 1.2rem;
+            left: 0;
+            width: 230px;
+            padding: 1rem 1.1rem 1.15rem;
+            transform: rotate(-7deg);
+        }
+
+        .note-card {
+            top: 7.2rem;
+            right: 0.5rem;
+            width: 220px;
+            padding: 1rem 1.1rem 1.15rem;
+        }
+
+        .score-card {
+            right: 0;
+            bottom: 2rem;
+            width: 250px;
+            padding: 1.15rem 1.2rem 1.25rem;
+            transform: rotate(7deg);
+        }
+
+        .score-card strong {
+            font-size: 3.4rem;
+            line-height: 0.9;
+            color: var(--accent-pop);
+        }
+
+        .stage-list {
+            display: grid;
+            gap: 0.45rem;
+            margin-top: 0.85rem;
+        }
+
+        .stage-list span {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 0.45rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+        }
+
+        .stage-orbit {
+            position: absolute;
+            left: 2.2rem;
+            bottom: 3rem;
+            width: 150px;
+            height: 150px;
+            border: 1px dashed rgba(255, 209, 102, 0.35);
+            border-radius: 50%;
+            animation: spin 18s linear infinite;
+        }
+
+        .stage-orbit::after {
+            content: "";
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-pop);
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(255, 209, 102, 0.45);
+        }
+
+        .marquee {
+            margin: 0.75rem 0 4rem;
+            border-block: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.04);
+            overflow: hidden;
+            transform: rotate(-1deg);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 2rem;
+            width: max-content;
+            min-width: 100%;
+            padding: 1rem 0;
+            animation: marquee 28s linear infinite;
+        }
+
+        .marquee-track span {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 1.7rem;
+            letter-spacing: 0.14em;
+            color: var(--accent-pop);
+            white-space: nowrap;
+        }
+
+        .section {
+            padding: clamp(3.5rem, 7vw, 6rem) 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            margin-top: 0.95rem;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(3rem, 7vw, 5.4rem);
+            line-height: 0.92;
+            letter-spacing: 0.04em;
+        }
+
+        .section-copy {
+            max-width: 34rem;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .intro-grid,
+        .lab-grid,
+        .experience-grid,
+        .contact-grid {
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .intro-grid {
+            grid-template-columns: 1.2fr 0.9fr 0.9fr;
+        }
+
+        .panel,
+        .story-card,
+        .quote-card,
+        .service-card,
+        .contact-card,
+        .map-card,
+        .showcase-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        }
+
+        .panel,
+        .story-card,
+        .quote-card,
+        .service-card,
+        .contact-card {
+            padding: 1.6rem;
+        }
+
+        .panel-highlight {
+            background:
+                radial-gradient(circle at top right, rgba(255, 209, 102, 0.12), transparent 35%),
+                linear-gradient(135deg, rgba(255, 107, 26, 0.18), rgba(255, 255, 255, 0.03));
+        }
+
+        .panel h3,
+        .story-card h3,
+        .showcase-copy h3,
+        .service-card h3,
+        .contact-card h3 {
+            margin-top: 1rem;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.06em;
+            line-height: 1;
+        }
+
+        .panel p,
+        .story-card p,
+        .showcase-copy p,
+        .service-card p,
+        .contact-card p {
+            margin-top: 0.8rem;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .big-number {
+            margin-top: 1rem;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(4rem, 12vw, 7rem);
+            line-height: 0.9;
+            color: var(--accent-pop);
+        }
+
+        .panel-list {
+            display: grid;
+            gap: 0.7rem;
+            margin-top: 1.4rem;
+        }
+
+        .panel-list span {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+        }
+
+        .menu-head {
+            align-items: center;
+        }
+
+        .menu-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.7rem;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--muted);
+            cursor: pointer;
+            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.is-active {
+            transform: translateY(-2px);
+            background: var(--text);
+            color: #130d0a;
+            border-color: var(--text);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .menu-card {
+            grid-column: span 4;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: rgba(18, 12, 10, 0.88);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+        }
+
+        .menu-card.featured {
+            grid-column: span 8;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 209, 102, 0.42);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-card.is-hidden {
+            display: none;
+        }
+
+        .menu-media {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
+        .menu-card.featured .menu-media {
+            aspect-ratio: 16 / 9;
+        }
+
+        .menu-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .menu-card:hover .menu-media img {
+            transform: scale(1.08);
+        }
+
+        .menu-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.58)),
+                linear-gradient(130deg, rgba(255, 209, 102, 0.18), transparent 38%);
+        }
+
+        .menu-chip {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 2;
+            padding: 0.5rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(10, 7, 7, 0.75);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.7rem;
+            color: var(--accent-pop);
+        }
+
+        .menu-content {
+            display: grid;
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .menu-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .menu-title {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.06em;
+            line-height: 1;
+        }
+
+        .price {
+            flex-shrink: 0;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 1.9rem;
+            letter-spacing: 0.06em;
+            color: var(--accent-pop);
+        }
+
+        .menu-desc {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .menu-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .menu-meta span {
+            padding: 0.45rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.68rem;
+            color: var(--muted);
+        }
+
+        .lab-grid {
+            grid-template-columns: 1.05fr 0.95fr;
+        }
+
+        .story-highlight {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .story-kpi {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .story-kpi strong {
+            display: block;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 0.08em;
+            color: var(--accent-pop);
+        }
+
+        .story-kpi span {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.13em;
+            color: var(--muted);
+        }
+
+        .timeline {
+            display: grid;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            padding: 0.95rem 0 0.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .timeline-number {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(255, 209, 102, 0.22), rgba(255, 107, 26, 0.2));
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.08em;
+            color: var(--text);
+        }
+
+        .timeline-item h4 {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.06em;
+        }
+
+        .timeline-item p {
+            margin-top: 0.3rem;
+        }
+
+        .experience-grid {
+            grid-template-columns: 1.08fr 0.92fr;
+            align-items: stretch;
+        }
+
+        .showcase-card {
+            min-height: 620px;
+        }
+
+        .showcase-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .showcase-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.6)),
+                linear-gradient(130deg, rgba(255, 209, 102, 0.16), transparent 36%);
+        }
+
+        .showcase-copy {
+            position: absolute;
+            left: 1.6rem;
+            right: 1.6rem;
+            bottom: 1.6rem;
+            z-index: 2;
+            padding: 1.5rem;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(12, 8, 8, 0.75);
+            backdrop-filter: blur(14px);
+        }
+
+        .showcase-stack {
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .quote-card blockquote {
+            margin-top: 1rem;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(2.2rem, 5vw, 3.7rem);
+            line-height: 0.96;
+            letter-spacing: 0.05em;
+        }
+
+        .service-list {
+            display: grid;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .service-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.88rem;
+        }
+
+        .service-row span:first-child {
+            text-transform: uppercase;
+            letter-spacing: 0.13em;
+            color: var(--accent-pop);
+        }
+
+        .service-row span:last-child {
+            color: var(--muted);
+            text-align: right;
+        }
+
+        .contact-grid {
+            grid-template-columns: 0.92fr 1.08fr;
+            align-items: stretch;
+        }
+
+        .contact-list {
+            display: grid;
+            gap: 0.8rem;
+            margin-top: 1.35rem;
+        }
+
+        .contact-row {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 1rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-row strong {
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-size: 0.74rem;
+            color: var(--accent-pop);
+        }
+
+        .contact-row p,
+        .contact-row a {
+            margin-top: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .contact-row a:hover {
+            color: var(--text);
+        }
+
+        .cta-box {
+            margin-top: 1.6rem;
+            padding: 1.25rem;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at top right, rgba(255, 209, 102, 0.16), transparent 42%),
+                rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-box p {
+            margin-top: 0;
+        }
+
+        .cta-box .hero-actions {
+            margin-top: 1rem;
+        }
+
+        .map-card {
+            min-height: 600px;
+        }
+
+        .map-card iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: saturate(0.35) contrast(1.05) sepia(0.08) brightness(0.86);
+        }
+
+        .map-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(7, 6, 6, 0.14), rgba(7, 6, 6, 0.5)),
+                linear-gradient(120deg, rgba(255, 209, 102, 0.12), transparent 38%);
+            pointer-events: none;
+        }
+
+        .map-badge {
+            position: absolute;
+            left: 1.5rem;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(10, 7, 7, 0.8);
+            backdrop-filter: blur(14px);
+        }
+
+        .map-badge strong {
+            display: block;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 0.08em;
+        }
+
+        .map-badge p {
+            margin-top: 0.2rem;
+            color: var(--muted);
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0 3rem;
+            color: var(--muted);
+        }
+
+        .footer-brand {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.12em;
+            color: var(--text);
+        }
+
+        .footer-copy {
+            margin-top: 0.35rem;
+            max-width: 28rem;
+            line-height: 1.65;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .footer-links a {
+            padding: 0.55rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .footer-links a:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(34px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 1100px) {
+            .hero,
+            .lab-grid,
+            .experience-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .panel:first-child {
+                grid-column: 1 / -1;
+            }
+
+            .hero-stage {
+                min-height: 560px;
+            }
+
+            .menu-card,
+            .menu-card.featured {
+                grid-column: span 6;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .nav {
+                flex-wrap: wrap;
+                border-radius: 28px;
+            }
+
+            .nav-links {
+                width: 100%;
+                order: 3;
+            }
+
+            .nav-cta {
+                margin-left: auto;
+            }
+
+            .hero {
+                padding-top: 3rem;
+            }
+
+            .hero-metrics,
+            .story-highlight {
+                grid-template-columns: 1fr;
+            }
+
+            .section-head,
+            .menu-head,
+            .footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .menu-controls {
+                justify-content: flex-start;
+            }
+
+            .contact-row {
+                grid-template-columns: 1fr;
+                gap: 0.45rem;
+            }
+
+            .map-badge {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body::before {
+                background-size: 58px 58px;
+            }
+
+            .brand {
+                font-size: 1.6rem;
+            }
+
+            .hero-title {
+                font-size: clamp(4rem, 22vw, 6rem);
+            }
+
+            .hero-stage {
+                min-height: 470px;
+            }
+
+            .stage-main {
+                inset: 64px 18px 68px 18px;
+            }
+
+            .ticket-card {
+                width: 190px;
+                left: 0.2rem;
+            }
+
+            .note-card,
+            .score-card {
+                width: 195px;
+            }
+
+            .stage-orbit {
+                display: none;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-card,
+            .menu-card.featured {
+                grid-column: span 12;
+            }
+
+            .map-card {
+                min-height: 440px;
+            }
+
+            .footer {
+                padding-bottom: 2rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .marquee-track,
+            .stage-orbit {
+                animation: none;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="progress"></div>
+
+    <header class="site-header">
+        <nav class="nav shell">
+            <a class="brand" href="#top" aria-label="Retour en haut">
+                <span class="brand-mark" aria-hidden="true"></span>
+              ROLLER BURGER
+            </a>
+
+            <div class="nav-links">
+                <a href="#concept">Concept</a>
+                <a href="#menu">Menu</a>
+                <a href="#labo">Labo</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <a class="nav-cta" href="#menu">Commander</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero shell" id="top">
+            <div class="hero-copy reveal">
+                <span class="kicker">Paris 11 · Street gourmet nouvelle vague</span>
+                <h1 class="hero-title">FAST FOOD<span>SANS FREIN</span></h1>
+                <p class="hero-lead">
+                    On a pris l'énergie du fast-food, on a viré tout ce qui était banal, et on a gardé seulement la vitesse, le feu, le détail
+                    et le goût. ROLLER BURGER est pensé comme un lieu qui claque visuellement autant que ses burgers.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn-primary" href="#menu">Explorer le menu</a>
+                    <a class="btn-secondary" href="#contact">Réserver une table</a>
+                </div>
+
+                <div class="hero-metrics">
+                    <article class="metric-card">
+                        <div class="metric-value">120s</div>
+                        <div class="metric-label">temps moyen entre la commande et le premier impact</div>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-value">4.9/5</div>
+                        <div class="metric-label">expérience saluée pour le goût, l'ambiance et la vitesse</div>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-value">08</div>
+                        <div class="metric-label">recettes signature, taillées pour être mémorables</div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="hero-stage reveal" aria-label="Mise en avant du produit et de l'ambiance">
+                <article class="stage-card ticket-card">
+                    <span class="stage-label">Drop du moment</span>
+                    <strong>Inferno Smash</strong>
+                    <p>Double steak smashé, cheddar coulant, pickles flash et sauce braise maison.</p>
+                </article>
+
+                <div class="stage-main">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80" alt="Burger signature ROLLER BURGER">
+                    <div class="stage-ribbon">
+                        <span>Live kitchen</span>
+                        <span>Sauce lab</span>
+                        <span>Late roller</span>
+                    </div>
+                </div>
+
+                <article class="stage-card note-card">
+                    <span class="stage-label">Direction créative</span>
+                    <strong>Brutal, chaud, net</strong>
+                    <div class="stage-list">
+                        <span><b>matière</b><b>acier brossé</b></span>
+                        <span><b>lumière</b><b>ambre / néon</b></span>
+                        <span><b>vibe</b><b>studio + rue</b></span>
+                    </div>
+                </article>
+
+                <article class="stage-card score-card">
+                    <span class="stage-label">Session active</span>
+                    <strong>01</strong>
+                    <p>Lieu pensé pour le sur place, le take away et les sessions tardives sans perdre l'intensité.</p>
+                </article>
+
+                <div class="stage-orbit" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <section class="marquee" aria-label="Messages de marque">
+            <div class="marquee-track">
+                <span>BURGERS QUI FRAPPENT FORT</span>
+                <span>FAST FOOD RÉINVENTÉ</span>
+                <span>SAUCES MAISON</span>
+                <span>AMBIANCE CLIP & BRUTALISM</span>
+                <span>CRISPY. CHAUD. MÉMORABLE.</span>
+                <span>BURGERS QUI FRAPPENT FORT</span>
+                <span>FAST FOOD RÉINVENTÉ</span>
+                <span>SAUCES MAISON</span>
+                <span>AMBIANCE CLIP & BRUTALISM</span>
+                <span>CRISPY. CHAUD. MÉMORABLE.</span>
+            </div>
+        </section>
+
+        <section class="section shell" id="concept">
+            <div class="section-head reveal">
+                <div>
+                    <span class="section-tag">Concept // identité</span>
+                    <h2 class="section-title">UN FAST-FOOD QUI RESSEMBLE À UNE SORTIE DE CLIP</h2>
+                </div>
+                <p class="section-copy">
+                    La nouvelle structure pousse la marque beaucoup plus loin: un hero qui impose, des sections plus lisibles, un parcours plus
+                    premium, et un équilibre entre impact visuel, conversion et clarté.
+                </p>
+            </div>
+
+            <div class="intro-grid">
+                <article class="panel panel-highlight reveal">
+                    <span class="panel-tag">Mode opératoire</span>
+                    <div class="big-number">120S</div>
+                    <h3>RAPIDE, MAIS JAMAIS BÂCLÉ</h3>
+                    <p>
+                        Poste chaud ouvert, montage ultra net, sauce dosée à la seconde, et signature visuelle pensée pour que chaque commande
+                        semble sortir d'un drop limité.
+                    </p>
+                    <div class="panel-list">
+                        <span><b>smash live</b><b>plaque ouverte</b></span>
+                        <span><b>sourcing</b><b>produits frais</b></span>
+                        <span><b>dressage</b><b>précis et photo-ready</b></span>
+                    </div>
+                </article>
+
+                <article class="panel reveal">
+                    <span class="panel-tag">Ambiance</span>
+                    <h3>BRUTALISME CHAUD</h3>
+                    <p>
+                        Signalétique XXL, éclairage miel, textures métalliques, béton ciré et chaleur visuelle partout où l'œil se pose.
+                    </p>
+                </article>
+
+                <article class="panel reveal">
+                    <span class="panel-tag">Formats</span>
+                    <h3>SUR PLACE. TAKE AWAY. NIGHT DROP.</h3>
+                    <p>
+                        Même intensité à midi, en sortie de soirée ou en livraison. Le système a été pensé pour tenir toutes les cadences.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section shell" id="menu">
+            <div class="section-head menu-head reveal">
+                <div>
+                    <span class="section-tag">Menu // arsenal culinaire</span>
+                    <h2 class="section-title">DES RECETTES QUI NE SE CONTENTENT PAS D'ÊTRE BONNES</h2>
+                </div>
+                <div class="menu-controls" aria-label="Filtres du menu">
+                    <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Tout</button>
+                    <button class="filter-btn" type="button" data-filter="burger" aria-pressed="false">Burgers</button>
+                    <button class="filter-btn" type="button" data-filter="crispy" aria-pressed="false">Crispy</button>
+                    <button class="filter-btn" type="button" data-filter="side" aria-pressed="false">Sides</button>
+                    <button class="filter-btn" type="button" data-filter="sweet" aria-pressed="false">Sweet lab</button>
+                </div>
+            </div>
+
+            <div class="menu-grid">
+                <article class="menu-card featured reveal" data-category="burger">
+                    <div class="menu-media">
+                        <span class="menu-chip">Burger signature</span>
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80" alt="Inferno Smash Burger">
+                        <div class="menu-overlay"></div>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-top">
+                            <h3 class="menu-title">INFERNO SMASH</h3>
+                            <span class="price">16€</span>
+                        </div>
+                        <p class="menu-desc">
+                            Double steak smashé, cheddar maturé, oignons grillés, pickles flash et mayo fumée. C'est le burger manifeste du lieu:
+                            gras juste ce qu'il faut, très net au palais, violent en satisfaction.
+                        </p>
+                        <div class="menu-meta">
+                            <span>double smash</span>
+                            <span>cheddar aged</span>
+                            <span>sauce braise</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-card reveal" data-category="burger">
+                    <div class="menu-media">
+                        <span class="menu-chip">Burger</span>
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80" alt="Burger truffé">
+                        <div class="menu-overlay"></div>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-top">
+                            <h3 class="menu-title">QUEEN TRUFFLE</h3>
+                            <span class="price">18€</span>
+                        </div>
+                        <p class="menu-desc">Bun toasté, steak juteux, crème truffée, champignons poêlés et comté. Fast-food luxe sans perdre la rue.</p>
+                        <div class="menu-meta">
+                            <span>truffe</span>
+                            <span>comté</span>
+                            <span>champignons</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-card reveal" data-category="crispy">
+                    <div class="menu-media">
+                        <span class="menu-chip">Crispy</span>
+                        <img src="https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=900&q=80" alt="Ailes de poulet épicées">
+                        <div class="menu-overlay"></div>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-top">
+                            <h3 class="menu-title">VOLT WINGS</h3>
+                            <span class="price">12€</span>
+                        </div>
+                        <p class="menu-desc">Ailes ultra croustillantes, glaze piment miel, citron vert et graines toastées. Ça colle aux doigts et c'est exactement le but.</p>
+                        <div class="menu-meta">
+                            <span>spicy honey</span>
+                            <span>12 pièces</span>
+                            <span>lime finish</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-card reveal" data-category="crispy">
+                    <div class="menu-media">
+                        <span class="menu-chip">Crispy</span>
+                        <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=80" alt="Poulet frit croustillant">
+                        <div class="menu-overlay"></div>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-top">
+                            <h3 class="menu-title">CRUNCH TEMPLE</h3>
+                            <span class="price">14€</span>
+                        </div>
+                        <p class="menu-desc">Filets de poulet marinés 24h, panure épaisse, pickles maison et dip acidulé. Le genre de croustillant qu'on entend dans la salle.</p>
+                        <div class="menu-meta">
+                            <span>tenders</span>
+                            <span>pickles</span>
+                            <span>dip maison</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-card reveal" data-category="side">
+                    <div class="menu-media">
+                        <span class="menu-chip">Side</span>
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=80" alt="Frites chargées">
+                        <div class="menu-overlay"></div>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-top">
+                            <h3 class="menu-title">CARBON FRIES</h3>
+                            <span class="price">8€</span>
+                        </div>
+                        <p class="menu-desc">Frites fines dorées, sel fumé, parmesan et pluie d'herbes fraîches. Le side qui ne reste jamais à sa place de side.</p>
+                        <div class="menu-meta">
+                            <span>sel fumé</span>
+                            <span>parmesan</span>
+                            <span>ultra crisp</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-card reveal" data-category="side">
+                    <div class="menu-media">
+                        <span class="menu-chip">Side</span>
+                        <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=900&q=80" alt="Mac and cheese croustillant">
+                        <div class="menu-overlay"></div>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-top">
+                            <h3 class="menu-title">REACTOR MAC</h3>
+                            <span class="price">9€</span>
+                        </div>
+                        <p class="menu-desc">Mac and cheese coulant, chapelure brûlée au four et pointe de jalapeño. Crémeux, lourd et totalement assumé.</p>
+                        <div class="menu-meta">
+                            <span>comfort food</span>
+                            <span>jalapeño</span>
+                            <span>gratiné</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-card reveal" data-category="sweet">
+                    <div class="menu-media">
+                        <span class="menu-chip">Sweet lab</span>
+                        <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=900&q=80" alt="Milkshake gourmand">
+                        <div class="menu-overlay"></div>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-top">
+                            <h3 class="menu-title">PIXEL SHAKE</h3>
+                            <span class="price">7€</span>
+                        </div>
+                        <p class="menu-desc">Shake vanille-beurre salé, topping caramel et éclats de biscuit. Le sucré calibré pour finir fort.</p>
+                        <div class="menu-meta">
+                            <span>vanille</span>
+                            <span>caramel</span>
+                            <span>biscuit</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-card reveal" data-category="sweet">
+                    <div class="menu-media">
+                        <span class="menu-chip">Sweet lab</span>
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80" alt="Cookie chaud au chocolat">
+                        <div class="menu-overlay"></div>
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-top">
+                            <h3 class="menu-title">REACTOR COOKIE</h3>
+                            <span class="price">8€</span>
+                        </div>
+                        <p class="menu-desc">Cookie tiède, cœur chocolat noir, glace vanille et caramel beurre salé. Très simple, très méchant.</p>
+                        <div class="menu-meta">
+                            <span>chocolat noir</span>
+                            <span>glace vanille</span>
+                            <span>cookie tiède</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section shell" id="labo">
+            <div class="lab-grid">
+                <article class="story-card reveal">
+                    <span class="section-tag">Labo // méthode</span>
+                    <h2 class="section-title">UNE CUISINE PENSÉE COMME UN STUDIO CRÉATIF</h2>
+                    <p>
+                        La nouvelle structure ne vend plus seulement des plats. Elle raconte un système: sourcing propre, montage rapide,
+                        ambiance contrôlée, et une signature visuelle qui donne au lieu une vraie personnalité.
+                    </p>
+
+                    <div class="story-highlight">
+                        <div class="story-kpi">
+                            <strong>24/7</strong>
+                            <span>attention portée au détail visuel</span>
+                        </div>
+                        <div class="story-kpi">
+                            <strong>03</strong>
+                            <span>modes de service simultanés</span>
+                        </div>
+                        <div class="story-kpi">
+                            <strong>100%</strong>
+                            <span>sauces signées maison</span>
+                        </div>
+                        <div class="story-kpi">
+                            <strong>01</strong>
+                            <span>identité que personne n'oublie</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="story-card reveal">
+                    <span class="section-tag">Flow // production</span>
+                    <h3>LE CIRCUIT DE LA COMMANDE</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-number">01</div>
+                            <div>
+                                <h4>Sourcing propre</h4>
+                                <p>Viandes sélectionnées, buns livrés du matin, légumes préparés avant le rush et sauces montées sur place.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-number">02</div>
+                            <div>
+                                <h4>Montage rapide</h4>
+                                <p>Chaque poste a sa fonction, les gestes sont courts, et la vitesse ne vient jamais au détriment du rendu.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-number">03</div>
+                            <div>
+                                <h4>Impact final</h4>
+                                <p>Packaging propre, chaleur conservée, visuel carré. Le produit doit être aussi fort en main qu'en photo.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-number">04</div>
+                            <div>
+                                <h4>Retour instantané</h4>
+                                <p>Le lieu, le son et la lumière prolongent l'expérience pour que l'on retienne plus qu'un simple repas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section shell">
+            <div class="section-head reveal">
+                <div>
+                    <span class="section-tag">Ambiance // immersion</span>
+                    <h2 class="section-title">UN LIEU QUI DONNE ENVIE DE RESTER, PAS JUSTE DE CROQUER</h2>
+                </div>
+                <p class="section-copy">
+                    Il fallait que le site dise tout de suite: ici, l'expérience compte autant que le goût. D'où un bloc plus éditorial,
+                    plus visuel, et plus mémorable qu'une simple section “à propos”.
+                </p>
+            </div>
+
+            <div class="experience-grid">
+                <article class="showcase-card reveal">
+                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80" alt="Salle de restaurant au design fort">
+                    <div class="showcase-copy">
+                        <span class="eyebrow">Inside the room</span>
+                        <h3>UNE SALLE À MI-CHEMIN ENTRE LE DINER ET LE LABO CRÉATIF</h3>
+                        <p>
+                            Tables massives, lumière chaude, matières franches, musique qui pousse l'énergie sans écraser la conversation.
+                            C'est pensé pour le midi, le date spot et le post-soirée.
+                        </p>
+                    </div>
+                </article>
+
+                <div class="showcase-stack">
+                    <article class="quote-card reveal">
+                        <span class="section-tag">Signature</span>
+                        <blockquote>“On vient pour le burger, on revient pour la vibe.”</blockquote>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <span class="section-tag">Services</span>
+                        <h3>ÇA TOURNE DU MIDI À LA NUIT</h3>
+                        <p>Le service a été pensé pour absorber du flux sans perdre l'allure. Sur place, emporté, livraison ou click & collect.</p>
+                        <div class="service-list">
+                            <div class="service-row">
+                                <span>Sur place</span>
+                                <span>Ambiance chaude, service net, assise confortable</span>
+                            </div>
+                            <div class="service-row">
+                                <span>Take away</span>
+                                <span>Sortie fluide, packaging propre, maintien de la chaleur</span>
+                            </div>
+                            <div class="service-row">
+                                <span>Livraison</span>
+                                <span>Créneau pensé pour garder texture et impact</span>
+                            </div>
+                            <div class="service-row">
+                                <span>Night drop</span>
+                                <span>Vendredi et samedi jusqu'à 01h00</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section shell" id="contact">
+            <div class="contact-grid">
+                <article class="contact-card reveal">
+                    <span class="section-tag">Contact // point d'accès</span>
+                    <h2 class="section-title">VIENS MANGER LÀ OÙ ÇA CRÉPITE</h2>
+                    <p>
+                        À deux minutes de République, ROLLER BURGER a été pensé comme un spot central: facile d'accès, fort visuellement, parfait
+                        pour une pause rapide qui ressemble à un vrai moment.
+                    </p>
+
+                    <div class="contact-list">
+                        <div class="contact-row">
+                            <strong>Adresse</strong>
+                            <p>42 avenue de la République<br>75011 Paris, France</p>
+                        </div>
+                        <div class="contact-row">
+                            <strong>Horaires</strong>
+                            <p>Lun - Jeu · 11:30 - 23:00<br>Ven - Sam · 11:30 - 01:00<br>Dimanche · 12:00 - 22:30</p>
+                        </div>
+                        <div class="contact-row">
+                            <strong>Contact</strong>
+                            <p>
+                                <a href="tel:+33142000000">+33 1 42 00 00 00</a><br>
+                                <a href="mailto:hello@rollerburger.fr">hello@rollerburger.fr</a><br>
+                                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">@rollerburger.paris</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="cta-box">
+                        <p>Réservations groupes, privatisations légères, shootings food et sessions tardives sur demande.</p>
+                        <div class="hero-actions">
+                            <a class="btn-primary" href="tel:+33142000000">Appeler</a>
+                            <a class="btn-secondary" href="mailto:hello@rollerburger.fr">Écrire</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="map-card reveal" aria-label="Localisation de ROLLER BURGER">
+                    <iframe
+                        src="https://www.google.com/maps?q=42%20Avenue%20de%20la%20R%C3%A9publique%2C%2075011%20Paris&z=14&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Carte du restaurant ROLLER BURGER">
+                    </iframe>
+
+                    <div class="map-badge">
+                        <div>
+                            <strong>République / Paris 11</strong>
+                            <p>Sur place · Take away · Livraison · Night drop</p>
+                        </div>
+                        <a class="btn-secondary" href="https://maps.google.com/?q=42+Avenue+de+la+R%C3%A9publique+75011+Paris" target="_blank" rel="noreferrer">
+                            Ouvrir Maps
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer shell">
+        <div>
+            <div class="footer-brand">ROLLER BURGER</div>
+            <p class="footer-copy">Fast-food réinventé, designé pour être mémorable, structuré pour convertir et assez fort visuellement pour marquer dès le premier scroll.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#top">Top</a>
+            <a href="#concept">Concept</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        const progressBar = document.getElementById("progress");
+        const siteHeader = document.querySelector(".site-header");
+        const revealElements = document.querySelectorAll(".reveal");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const menuCards = document.querySelectorAll(".menu-card");
+
+        const updateScrollUI = () => {
+            const scrollTop = window.scrollY;
+            const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = pageHeight > 0 ? scrollTop / pageHeight : 0;
+
+            progressBar.style.transform = "scaleX(" + progress + ")";
+            siteHeader.classList.toggle("is-scrolled", scrollTop > 18);
+        };
+
+        updateScrollUI();
+        window.addEventListener("scroll", updateScrollUI, { passive: true });
+
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.18 });
+
+            revealElements.forEach((element) => observer.observe(element));
+        } else {
+            revealElements.forEach((element) => element.classList.add("is-visible"));
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                const target = button.dataset.filter;
+
+                filterButtons.forEach((item) => {
+                    const isActive = item === button;
+                    item.classList.toggle("is-active", isActive);
+                    item.setAttribute("aria-pressed", String(isActive));
+                });
+
+                menuCards.forEach((card) => {
+                    const shouldShow = target === "all" || card.dataset.category === target;
+                    card.classList.toggle("is-hidden", !shouldShow);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
